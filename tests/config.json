@@ -1,0 +1,14 @@
+{
+  "app_name": "KlinikKu",
+  "entity": {
+    "key": "pasien",
+    "text_field": "nama",
+    "create_fields": {
+      "tanggal_lahir": "2000-01-01",
+      "jenis_kelamin": "Perempuan",
+      "gol_darah": "O",
+      "telepon": "081200000000",
+      "alamat": "Alamat Uji"
+    }
+  }
+}

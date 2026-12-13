@@ -1,0 +1,447 @@
+{
+  "about": {
+    "description": "KlinikKu adalah aplikasi operasional klinik skala kecil: pendaftaran pasien di loket dengan nomor antrean otomatis harian, pemanggilan pasien ke ruang periksa, serta pencatatan kunjungan (diagnosa, tindakan, resep) yang menutup antrean terkait.",
+    "background": "Klinik kecil dan praktik mandiri umumnya mengelola antrean dengan kertas bernomor sembarangan dan rekam kunjungan di buku register. KlinikKu menggantikan keduanya dengan antrean harian terstruktur (A-001, A-002, ...) yang terpantau statusnya dari Menunggu → Dilayani → Selesai, sementara setiap kunjungan selesai otomatis tercatat sebagai rekam medis dasar pasien.",
+    "target": "Klinik umum kecil, praktik dokter mandiri, dan loket pendaftaran fasilitas kesehatan tingkat pertama (alat bantu administrasi internal, bukan rekam medis elektronik resmi).",
+    "features": [
+      "Loket pendaftaran: pilih pasien dan dokter tujuan, isi keluhan, nomor antrean hari itu terbit otomatis (A-001, A-002, ...).",
+      "Pemanggilan berurutan dengan status antrean real-time: Menunggu, Dilayani, Selesai (dan Batal tersedia pada data).",
+      "Penyelesaian kunjungan satu form: diagnosa, tindakan, dan resep tersimpan sebagai kunjungan pasien, sekaligus menutup antrean.",
+      "Master data dokter (nama, spesialisasi, jadwal) dan pasien (tanggal lahir, golongan darah, kontak).",
+      "Dashboard klinik: kunjungan hari ini, antrean menunggu, jumlah pasien, dan antrean berjalan.",
+      "Laporan kunjungan 7 hari terakhir dan keluhan terbanyak, siap dicetak."
+    ],
+    "workflows": [
+      [
+        "Mendaftarkan pasien di loket",
+        "Buka menu Ambil Antrean, pilih pasien, dokter tujuan, dan keluhan utama, lalu klik Ambil Nomor Antrean. Nomor A-xxx diterbitkan otomatis untuk hari itu."
+      ],
+      [
+        "Memanggil dan menyelesaikan kunjungan",
+        "Buka menu Kelola Antrean, klik Panggil pada pasien pertama, lalu Selesai & Catat Kunjungan, isi diagnosa/tindakan/resep, dan Simpan. Antrean berubah menjadi Selesai dan kunjungan tercatat permanen."
+      ],
+      [
+        "Melihat kinerja layanan",
+        "Buka menu Laporan untuk jumlah kunjungan dan antrean masuk 7 hari terakhir serta keluhan yang paling sering datang."
+      ]
+    ],
+    "limitations": "KlinikKu adalah alat bantu antrean dan catatan kunjungan internal, BUKAN rekam medis elektronik resmi dan tidak menggantikan kewajiban fasilitas kesehatan mematuhi regulasi rekam medis. Data pasien pada aplikasi ini adalah data contoh; jangan gunakan untuk data pasien nyata tanpa audit keamanan dan kepatuhan tersendiri."
+  },
+  "app": {
+    "name": "KlinikKu",
+    "tagline": "Loket antrean klinik dan catatan kunjungan pasien",
+    "accent": "#0f766e",
+    "accent2": "#0a4f4a",
+    "roles": {
+      "admin": "Admin Klinik",
+      "petugas": "Petugas Loket"
+    }
+  },
+  "users": [
+    {
+      "username": "admin",
+      "password": "admin123",
+      "name": "Admin Klinik",
+      "role": "admin"
+    },
+    {
+      "username": "staff",
+      "password": "staff123",
+      "name": "Nia Petugas",
+      "role": "petugas"
+    }
+  ],
+  "menu_extra": [
+    {
+      "key": "loket",
+      "label": "Loket / Ambil Antrean",
+      "url": "?r=custom&c=loket"
+    },
+    {
+      "key": "antrean",
+      "label": "Kelola Antrean",
+      "url": "?r=custom&c=antrean"
+    }
+  ],
+  "entities": {
+    "dokter": {
+      "label": "Dokter",
+      "singular": "Dokter",
+      "table": "dokter",
+      "desc": "Tenaga medis praktik beserta spesialisasi dan jadwalnya.",
+      "search": [
+        "nama",
+        "spesialis"
+      ],
+      "columns": [
+        "nama",
+        "spesialis",
+        "jadwal",
+        "telepon"
+      ],
+      "fields": [
+        {
+          "name": "nama",
+          "label": "Nama Dokter",
+          "type": "text",
+          "required": true
+        },
+        {
+          "name": "spesialis",
+          "label": "Spesialisasi",
+          "type": "text"
+        },
+        {
+          "name": "jadwal",
+          "label": "Jadwal Praktik",
+          "type": "text"
+        },
+        {
+          "name": "telepon",
+          "label": "No. Telepon",
+          "type": "text"
+        }
+      ]
+    },
+    "pasien": {
+      "label": "Pasien",
+      "singular": "Pasien",
+      "table": "pasien",
+      "desc": "Data pasien terdaftar (data contoh pada instalasi awal).",
+      "search": [
+        "nama"
+      ],
+      "columns": [
+        "nama",
+        "tanggal_lahir",
+        "jenis_kelamin",
+        "gol_darah",
+        "telepon"
+      ],
+      "fields": [
+        {
+          "name": "nama",
+          "label": "Nama Pasien",
+          "type": "text",
+          "required": true
+        },
+        {
+          "name": "tanggal_lahir",
+          "label": "Tanggal Lahir",
+          "type": "date"
+        },
+        {
+          "name": "jenis_kelamin",
+          "label": "Jenis Kelamin",
+          "type": "options",
+          "options": [
+            [
+              "Laki-laki",
+              "Laki-laki"
+            ],
+            [
+              "Perempuan",
+              "Perempuan"
+            ]
+          ]
+        },
+        {
+          "name": "gol_darah",
+          "label": "Gol. Darah",
+          "type": "options",
+          "options": [
+            [
+              "A",
+              "A"
+            ],
+            [
+              "B",
+              "B"
+            ],
+            [
+              "AB",
+              "AB"
+            ],
+            [
+              "O",
+              "O"
+            ],
+            [
+              "-",
+              "Tidak tahu"
+            ]
+          ]
+        },
+        {
+          "name": "telepon",
+          "label": "No. Telepon",
+          "type": "text"
+        },
+        {
+          "name": "alamat",
+          "label": "Alamat",
+          "type": "textarea"
+        }
+      ]
+    },
+    "antrean": {
+      "label": "Antrean",
+      "singular": "Antrean",
+      "table": "antrean",
+      "desc": "Nomor antrean harian beserta status layanannya.",
+      "search": [
+        "nomor",
+        "keluhan"
+      ],
+      "columns": [
+        "tanggal",
+        "nomor",
+        "pasien_id",
+        "dokter_id",
+        "status"
+      ],
+      "fields": [
+        {
+          "name": "tanggal",
+          "label": "Tanggal",
+          "type": "date",
+          "required": true
+        },
+        {
+          "name": "nomor",
+          "label": "Nomor Antrean",
+          "type": "text",
+          "required": true
+        },
+        {
+          "name": "pasien_id",
+          "label": "Pasien",
+          "type": "ref",
+          "ref": "pasien",
+          "ref_label": "nama",
+          "required": true
+        },
+        {
+          "name": "dokter_id",
+          "label": "Dokter",
+          "type": "ref",
+          "ref": "dokter",
+          "ref_label": "nama"
+        },
+        {
+          "name": "keluhan",
+          "label": "Keluhan",
+          "type": "text"
+        },
+        {
+          "name": "status",
+          "label": "Status",
+          "type": "options",
+          "options": [
+            [
+              "Menunggu",
+              "Menunggu"
+            ],
+            [
+              "Dilayani",
+              "Dilayani"
+            ],
+            [
+              "Selesai",
+              "Selesai"
+            ],
+            [
+              "Batal",
+              "Batal"
+            ]
+          ],
+          "default": "Menunggu",
+          "required": true
+        }
+      ]
+    },
+    "kunjungan": {
+      "label": "Kunjungan",
+      "singular": "Kunjungan",
+      "table": "kunjungan",
+      "desc": "Catatan kunjungan selesai beserta diagnosa dan resep.",
+      "search": [
+        "diagnosa"
+      ],
+      "columns": [
+        "pasien_id",
+        "dokter_id",
+        "tanggal",
+        "diagnosa"
+      ],
+      "fields": [
+        {
+          "name": "pasien_id",
+          "label": "Pasien",
+          "type": "ref",
+          "ref": "pasien",
+          "ref_label": "nama",
+          "required": true
+        },
+        {
+          "name": "dokter_id",
+          "label": "Dokter",
+          "type": "ref",
+          "ref": "dokter",
+          "ref_label": "nama"
+        },
+        {
+          "name": "antrean_id",
+          "label": "ID Antrean",
+          "type": "number"
+        },
+        {
+          "name": "tanggal",
+          "label": "Tanggal",
+          "type": "date",
+          "required": true
+        },
+        {
+          "name": "diagnosa",
+          "label": "Diagnosa",
+          "type": "text",
+          "required": true
+        },
+        {
+          "name": "tindakan",
+          "label": "Tindakan",
+          "type": "text"
+        },
+        {
+          "name": "resep",
+          "label": "Resep",
+          "type": "textarea"
+        }
+      ]
+    }
+  },
+  "seed": {
+    "dokter": [
+      {
+        "nama": "dr. Ratna Sari",
+        "spesialis": "Umum",
+        "jadwal": "Senin–Jumat 08.00–12.00",
+        "telepon": "081311100001"
+      },
+      {
+        "nama": "drg. Budi Hartono",
+        "spesialis": "Gigi",
+        "jadwal": "Selasa & Kamis 16.00–19.00",
+        "telepon": "081311100002"
+      },
+      {
+        "nama": "dr. Maya Kusuma",
+        "spesialis": "Anak",
+        "jadwal": "Senin–Sabtu 09.00–13.00",
+        "telepon": "081311100003"
+      }
+    ],
+    "pasien": [
+      {
+        "nama": "Ahmad Fauzi",
+        "tanggal_lahir": "1990-04-12",
+        "jenis_kelamin": "Laki-laki",
+        "gol_darah": "O",
+        "telepon": "081322200001",
+        "alamat": "Jl. Anggrek No. 4"
+      },
+      {
+        "nama": "Siti Nurhaliza",
+        "tanggal_lahir": "1985-09-30",
+        "jenis_kelamin": "Perempuan",
+        "gol_darah": "A",
+        "telepon": "081322200002",
+        "alamat": "Jl. Flamboyan No. 9"
+      },
+      {
+        "nama": "Raka Pradana",
+        "tanggal_lahir": "2018-02-14",
+        "jenis_kelamin": "Laki-laki",
+        "gol_darah": "-",
+        "telepon": "081322200003",
+        "alamat": "Jl. Kenanga No. 2"
+      },
+      {
+        "nama": "Dewi Sartika",
+        "tanggal_lahir": "1997-07-21",
+        "jenis_kelamin": "Perempuan",
+        "gol_darah": "B",
+        "telepon": "081322200004",
+        "alamat": "Jl. Melati No. 17"
+      },
+      {
+        "nama": "Hendra Gunawan",
+        "tanggal_lahir": "1978-11-03",
+        "jenis_kelamin": "Laki-laki",
+        "gol_darah": "AB",
+        "telepon": "081322200005",
+        "alamat": "Jl. Cendana No. 6"
+      }
+    ],
+    "antrean": [
+      {
+        "tanggal": "2026-12-13",
+        "nomor": "A-001",
+        "pasien_id": 1,
+        "dokter_id": 1,
+        "keluhan": "Demam sejak kemarin",
+        "status": "Selesai"
+      },
+      {
+        "tanggal": "2026-12-13",
+        "nomor": "A-002",
+        "pasien_id": 3,
+        "dokter_id": 3,
+        "keluhan": "Batuk dan pilek",
+        "status": "Selesai"
+      },
+      {
+        "tanggal": "2026-12-13",
+        "nomor": "A-003",
+        "pasien_id": 4,
+        "dokter_id": 2,
+        "keluhan": "Sakit gigi geraham",
+        "status": "Menunggu"
+      }
+    ],
+    "kunjungan": [
+      {
+        "pasien_id": 1,
+        "dokter_id": 1,
+        "antrean_id": 1,
+        "tanggal": "2026-12-13",
+        "diagnosa": "ISPA ringan",
+        "tindakan": "Istirahat dan banyak minum",
+        "resep": "Paracetamol 3x1 selama 3 hari"
+      },
+      {
+        "pasien_id": 3,
+        "dokter_id": 3,
+        "antrean_id": 2,
+        "tanggal": "2026-12-13",
+        "diagnosa": "Common cold",
+        "tindakan": "Observasi suhu",
+        "resep": "Sirup batuk anak 3x1 sendok teh"
+      }
+    ]
+  },
+  "test_config": {
+    "app_name": "KlinikKu",
+    "entity": {
+      "key": "pasien",
+      "text_field": "nama",
+      "create_fields": {
+        "tanggal_lahir": "2000-01-01",
+        "jenis_kelamin": "Perempuan",
+        "gol_darah": "O",
+        "telepon": "081200000000",
+        "alamat": "Alamat Uji"
+      }
+    }
+  }
+}
